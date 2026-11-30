@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.math.Pose;
+
 public class Globals {
-    public static int turretEncoderZero = 0;
-    public static boolean turretIsCalibrated = false;
+    public static Pose lastSavedPose = Pose.zero();
 }
