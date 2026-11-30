@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -90,6 +91,7 @@ public abstract class TwoTipAuto extends OpMode {
         drive = Constants.create(hardwareMap);
         turret = new TurretSubsystem(hardwareMap, telemetry);
         intake = new IntakeSubsystem(hardwareMap, telemetry);
+        intake.setIdleRaised(true);
         drive.setPose(start);
         drive.update();
         Scheduler.reset();
@@ -101,39 +103,39 @@ public abstract class TwoTipAuto extends OpMode {
                 sequential(
                         // 1. shoot preload
                         instant(() -> turret.shoot(1)),
-                        waitMs(4000),
+                        waitMs(2000),
                         instant(() -> intake.setFlower()),
-                        waitMs(4000),
+                        waitMs(2000),
                         instant(() -> turret.off()),
 
                         // 2. intake from first flower
-                        follow(drive, startToFirstFlower()),
-                        waitMs(4000),
+                        race(follow(drive, startToFirstFlower()), waitMs(3000)),
+                        waitMs(2000),
                         instant(() -> intake.reverse()),
-                        waitMs(500),
+                        waitMs(200),
                         instant(() -> intake.off()),
 
                         // 3. shoot from opposite end
-                        follow(drive, firstFlowerToSecondShoot()),
+                        race(follow(drive, firstFlowerToSecondShoot()), waitMs(3000)),
                         instant(() -> turret.shoot(1)),
-                        waitMs(4000),
+                        waitMs(2000),
                         instant(() -> intake.setFlower()),
-                        waitMs(4000),
+                        waitMs(2000),
                         instant(() -> turret.off()),
 
                         // 4. intake from second flower
-                        follow(drive, secondShootToSecondFlower()),
-                        waitMs(4000),
+                        race(follow(drive, secondShootToSecondFlower()), waitMs(3000)),
+                        waitMs(2000),
                         instant(() -> intake.reverse()),
-                        waitMs(500),
+                        waitMs(200),
                         instant(() -> intake.off()),
 
                         // 5. shoot again
-                        follow(drive, secondFlowerToThirdShoot()),
+                        race(follow(drive, secondFlowerToThirdShoot()), waitMs(3000)),
                         instant(() -> turret.shoot(1)),
-                        waitMs(4000),
+                        waitMs(2000),
                         instant(() -> intake.setFlower()),
-                        waitMs(4000),
+                        waitMs(2000),
                         instant(() -> {
                             turret.off();
                             intake.off();
