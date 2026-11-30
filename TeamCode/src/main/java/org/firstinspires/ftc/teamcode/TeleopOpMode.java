@@ -21,14 +21,12 @@ public abstract class TeleopOpMode extends OpMode {
 
     private final ElapsedTime timer = new ElapsedTime();
 
-    public abstract boolean isRedAlliance();
-
     @Override
     public void init() {
         drive = Constants.create(hardwareMap);
 //        led = new LEDSubsystem(hardwareMap, telemetry);
         intake = new IntakeSubsystem(hardwareMap, telemetry);
-        turret = new TurretSubsystem(hardwareMap, telemetry, isRedAlliance());
+        turret = new TurretSubsystem(hardwareMap, telemetry);
     }
 
     @Override
