@@ -36,14 +36,14 @@ public class IntakeSubsystem implements Subsystem {
 
     private void raise() {
         // DO NOT CHANGE
-        deployServoLeft.setPosition(0.55);
-        deployServoRight.setPosition(0);
+        deployServoLeft.setPosition(0.35);
+        deployServoRight.setPosition(0.45);
     }
 
     private void lower() {
         // DO NOT CHANGE
-        deployServoLeft.setPosition(0.35);
-        deployServoRight.setPosition(0.45);
+        deployServoLeft.setPosition(0.55);
+        deployServoRight.setPosition(0);
     }
 
     private void starSpinInwards() {
