@@ -77,6 +77,7 @@ public abstract class ShootParkAuto extends OpMode {
     public void loop() {
         drive.update();
         Scheduler.execute();
+        Globals.lastSavedPose = drive.pose();
 
         telemetry.addData("x", drive.pose().x());
         telemetry.addData("y", drive.pose().y());

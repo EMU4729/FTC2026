@@ -24,6 +24,7 @@ public abstract class TeleopOpMode extends OpMode {
     @Override
     public void init() {
         drive = Constants.create(hardwareMap);
+        drive.setPose(Globals.lastSavedPose);
 //        led = new LEDSubsystem(hardwareMap, telemetry);
         intake = new IntakeSubsystem(hardwareMap, telemetry);
         turret = new TurretSubsystem(hardwareMap, telemetry);
