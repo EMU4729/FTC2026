@@ -14,6 +14,7 @@ public class IntakeSubsystem implements Subsystem {
     private final Servo deployServoRight;
     private final Servo starServoLeft;
     private final Servo starServoRight;
+    private boolean isIdleRaised = false;
     //    private final DigitalChannel deployLimitSwitchTop;
 //    private final DigitalChannel deployLimitSwitchBottom;
     private final Telemetry telemetry;
@@ -36,14 +37,17 @@ public class IntakeSubsystem implements Subsystem {
 
     private void raise() {
         // DO NOT CHANGE
-        deployServoLeft.setPosition(0.55);
-        deployServoRight.setPosition(0);
+        deployServoLeft.setPosition(0.35);
+        deployServoRight.setPosition(0.45);
     }
 
     private void lower() {
         // DO NOT CHANGE
-        deployServoLeft.setPosition(0.35);
-        deployServoRight.setPosition(0.45);
+        deployServoLeft.setPosition(0.55);
+        deployServoRight.setPosition(0);
+    }
+
+    private void idle() {
     }
 
     private void starSpinInwards() {
@@ -90,7 +94,15 @@ public class IntakeSubsystem implements Subsystem {
         spinMotorLeft.setPower(0);
         spinMotorRight.setPower(0);
         starStopSpin();
-        lower();
+        if (isIdleRaised) {
+            raise();
+        } else {
+            lower();
+        }
+    }
+
+    public void setIdleRaised(boolean isIdleRaised) {
+        this.isIdleRaised = isIdleRaised;
     }
 
     public void reverse() {

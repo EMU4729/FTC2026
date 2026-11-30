@@ -89,6 +89,7 @@ public abstract class ShootParkAuto extends OpMode {
         }
 
         turret.periodic();
+        intake.periodic();
         telemetry.update();
     }
 }

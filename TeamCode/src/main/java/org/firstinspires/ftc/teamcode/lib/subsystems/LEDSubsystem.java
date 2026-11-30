@@ -8,13 +8,13 @@ import org.firstinspires.ftc.teamcode.lib.prism.GoBildaPrismDriver;
 import org.firstinspires.ftc.teamcode.lib.prism.PrismAnimations;
 
 public class LEDSubsystem implements Subsystem {
-    private static final boolean DISABLE = true;
     private final GoBildaPrismDriver leds;
     private final PrismAnimations.Solid animation = new PrismAnimations.Solid(Color.TRANSPARENT);
 
     public LEDSubsystem(HardwareMap hardwareMap, Telemetry telemetry) {
         leds = hardwareMap.get(GoBildaPrismDriver.class, "leds");
         leds.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, animation);
+        setColor(Color.RED);
     }
 
     /**
