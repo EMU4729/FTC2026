@@ -4,23 +4,23 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.lib.pedro.Constants;
 import org.firstinspires.ftc.teamcode.lib.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.lib.subsystems.LEDSubsystem;
 import org.firstinspires.ftc.teamcode.lib.subsystems.TurretSubsystem;
+import org.firstinspires.ftc.teamcode.lib.subsystems.VisionSubsystem;
 
 public abstract class TeleopOpMode extends OpMode {
     private Follower drive;
     private LEDSubsystem led;
     private IntakeSubsystem intake;
     private TurretSubsystem turret;
-    //    private boolean turretIsAuto = false;
+    private VisionSubsystem vision;
     private boolean isFieldCentric = true;
     private boolean isShooting = false;
 
-    private final ElapsedTime timer = new ElapsedTime();
+    public abstract boolean isRedAlliance();
 
     @Override
     public void init() {
@@ -29,17 +29,19 @@ public abstract class TeleopOpMode extends OpMode {
         led = new LEDSubsystem(hardwareMap, telemetry);
         intake = new IntakeSubsystem(hardwareMap, telemetry);
         turret = new TurretSubsystem(hardwareMap, telemetry);
+        vision = new VisionSubsystem(hardwareMap, telemetry, isRedAlliance());
     }
 
     @Override
     public void start() {
-        timer.reset();
         turret.shoot(5);
     }
 
     @Override
     public void loop() {
-        DrivePowers powers = isFieldCentric
+        DrivePowers powers = gamepad1.right_bumper
+                ? new DrivePowers(0, 0, vision.getAdjustmentAngle() / Math.PI)
+                : isFieldCentric
                 ? ManualDrive.fieldCentric(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, drive.pose().heading())
                 : new DrivePowers(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
         drive.manual(powers);
@@ -64,6 +66,7 @@ public abstract class TeleopOpMode extends OpMode {
         } else {
             intake.off();
         }
+
 
         if (isShooting) {
             turret.shoot(5);
