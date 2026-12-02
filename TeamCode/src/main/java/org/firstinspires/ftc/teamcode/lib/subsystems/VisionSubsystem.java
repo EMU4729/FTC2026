@@ -26,7 +26,7 @@ public class VisionSubsystem implements Subsystem {
     }
 
     /**
-     * @return The bearing to the closest appropriate cell. 0 if no cell apriltags detected.
+     * @return The bearing to the closest appropriate cell in radians. 0 if no cell apriltags detected.
      */
     public double getAdjustmentAngle() {
         List<AprilTagDetection> detections = aprilTag.getDetections();
@@ -53,6 +53,6 @@ public class VisionSubsystem implements Subsystem {
 
         // otherwise, PID on the target X and heading (we want both to be 0)
         telemetry.addData("Turret Auto Aim Target Bearing", targetDetection.ftcPose.bearing);
-        return targetDetection.ftcPose.bearing;
+        return Math.toRadians(targetDetection.ftcPose.bearing);
     }
 }
